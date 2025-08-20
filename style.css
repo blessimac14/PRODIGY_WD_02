@@ -1,0 +1,129 @@
+:root {
+  --bg-gradient: linear-gradient(135deg, #f8f9fa, #dfe9f3);
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --text-color: #333;
+  --primary: #6a11cb;
+  --secondary: #2575fc;
+  --btn-disabled: #bbb;
+  --lap-bg: rgba(0, 0, 0, 0.05);
+}
+
+body.dark {
+  --bg-gradient: linear-gradient(135deg, #1e1e2f, #2a2a40);
+  --card-bg: rgba(30, 30, 50, 0.8);
+  --text-color: #f0f0f0;
+  --primary: #ff758c;
+  --secondary: #ff7eb3;
+  --btn-disabled: #555;
+  --lap-bg: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+.theme-toggle button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  background: var(--primary);
+  color: #fff;
+  transition: 0.3s;
+}
+.theme-toggle button:hover {
+  opacity: 0.85;
+}
+
+.container {
+  backdrop-filter: blur(15px);
+  background: var(--card-bg);
+  border-radius: 1.2rem;
+  padding: 2rem;
+  width: 360px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  text-align: center;
+  transition: background 0.5s ease;
+}
+
+.title {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.display {
+  font-size: 2.4rem;
+  font-weight: bold;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.05);
+  margin-bottom: 1.5rem;
+  color: var(--secondary);
+  text-shadow: 0 0 12px rgba(0,0,0,0.15);
+  transition: color 0.5s ease;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+button {
+  flex: 1 1 45%;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+  background: linear-gradient(145deg, var(--primary), var(--secondary));
+  color: #fff;
+}
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+button:disabled {
+  background: var(--btn-disabled);
+  cursor: not-allowed;
+}
+
+.laps-section {
+  margin-top: 1.2rem;
+  max-height: 160px;
+  overflow-y: auto;
+  text-align: left;
+}
+.laps-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+.laps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.laps li {
+  padding: 6px 10px;
+  margin-bottom: 5px;
+  border-radius: 0.5rem;
+  background: var(--lap-bg);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
